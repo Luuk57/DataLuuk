@@ -6,23 +6,26 @@
   <title>L. Wagt — Gezondheid, Vervoer &amp; Archief</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --panel: #1e293b;
-      --panel-2: #26354d;
-      --border: #334155;
-      --text: #f8fafc;
+      --bg: #070d19;
+      --surface: #111b2e;
+      --surface-2: #18253d;
+      --surface-3: #20314f;
+      --border: #273856;
+      --text: #f1f5f9;
       --muted: #94a3b8;
-      --accent: #0ea5e9;
-      --accent-dark: #0284c7;
+      --primary: #0ea5e9;
+      --primary-hover: #0284c7;
+      --teal: #0f766e;
+      --teal-hover: #0d9488;
       --green: #16a34a;
       --green-bg: rgba(22, 163, 74, 0.18);
       --orange: #ea580c;
       --orange-bg: rgba(234, 88, 12, 0.18);
       --red: #dc2626;
-      --red-bg: rgba(220, 38, 38, 0.2);
+      --red-bg: rgba(220, 38, 38, 0.22);
       --yellow: #eab308;
       --yellow-bg: rgba(234, 179, 8, 0.2);
-      --radius: 14px;
+      --radius: 12px;
     }
 
     * {
@@ -36,147 +39,282 @@
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: 40px;
+      padding-bottom: 48px;
     }
 
-    header {
-      background: #136682;
-      padding: 16px 20px;
+    /* Uniforme Topbalk */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 18px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      border-bottom: 2px solid rgba(255, 255, 255, 0.15);
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 30;
     }
 
-    header h1 {
-      font-size: 1.35rem;
-      font-weight: 700;
-      letter-spacing: 0.3px;
-    }
-
-    header .sub {
-      font-size: 0.85rem;
-      color: #e0f2fe;
-    }
-
-    .status-bar {
+    .brand {
       display: flex;
       align-items: center;
       gap: 10px;
-      font-size: 0.85rem;
     }
 
-    .status-pill {
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: rgba(14, 165, 233, 0.16);
+      border: 1px solid rgba(14, 165, 233, 0.4);
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill {
       padding: 6px 12px;
-      border-radius: 999px;
-      background: rgba(0, 0, 0, 0.28);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      font-weight: 600;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .pill.ok {
+      background: var(--green-bg);
+      border-color: var(--green);
+      color: #4ade80;
+    }
+
+    .pill.warn {
+      background: var(--orange-bg);
+      border-color: var(--orange);
+      color: #fb923c;
+    }
+
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      min-height: 38px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-ghost {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-ghost:hover {
+      background: var(--surface-3);
+    }
+
+    .btn-green {
+      background: var(--green);
+    }
+
+    .btn-green:hover {
+      background: #15803d;
+    }
+
+    .btn-orange {
+      background: var(--orange);
+    }
+
+    .btn-orange:hover {
+      background: #c2410c;
+    }
+
+    .btn-red {
+      background: var(--red);
+    }
+
+    .btn-red:hover {
+      background: #b91c1c;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      min-height: 32px;
+      font-size: 0.82rem;
+      border-radius: 7px;
     }
 
     .container {
-      max-width: 1280px;
+      max-width: 1320px;
       margin: 0 auto;
-      padding: 18px;
+      padding: 16px;
     }
 
-    /* Snelle Tegel-Navigatie (POS stijl) */
-    .tile-grid {
+    /* Uniforme Module-Tabs */
+    .module-nav {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-      gap: 12px;
-      margin-bottom: 22px;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
     }
 
-    .nav-tile {
-      background: var(--panel);
-      border: 2px solid var(--border);
+    .module-tab {
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px 12px;
-      min-height: 86px;
+      padding: 12px 10px;
+      min-height: 64px;
       color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 700;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      font-size: 1rem;
-      font-weight: 700;
-      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+      gap: 4px;
     }
 
-    .nav-tile:hover {
-      border-color: var(--accent);
-      background: var(--panel-2);
+    .module-tab:hover {
+      background: var(--surface-2);
+      border-color: #3b527d;
     }
 
-    .nav-tile.active {
-      background: var(--accent-dark);
+    .module-tab.active {
+      background: var(--primary);
       border-color: #7dd3fc;
-      transform: translateY(-2px);
+      color: #fff;
     }
 
-    .nav-tile .icon {
-      font-size: 1.5rem;
-    }
-
-    .module-section {
-      display: none;
-      background: var(--panel);
+    /* Uniforme Kaart / Sectie */
+    .card {
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px;
+      padding: 16px;
+      margin-bottom: 16px;
     }
 
-    .module-section.active {
-      display: block;
-    }
-
-    .section-header {
+    .card-header {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 18px;
-      padding-bottom: 12px;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
       border-bottom: 1px solid var(--border);
     }
 
-    .section-header h2 {
-      font-size: 1.3rem;
-    }
-
-    /* Progress / LED Balk voor Vocht */
-    .progress-wrap {
-      background: #0b1120;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 18px;
-    }
-
-    .progress-stats {
-      display: flex;
-      justify-content: space-between;
-      font-size: 1.05rem;
+    .card-title {
+      font-size: 1.15rem;
       font-weight: 700;
-      margin-bottom: 10px;
     }
 
+    .sub-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .sub-tab {
+      flex: 1;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .sub-tab.active {
+      background: var(--primary);
+      border-color: #7dd3fc;
+    }
+
+    .view-panel {
+      display: none;
+    }
+
+    .view-panel.active {
+      display: block;
+    }
+
+    /* KPI / Samenvattingsbalk */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .kpi-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .kpi-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .kpi-val {
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    /* Voortgangsbalk & LED-balk */
     .progress-track {
       width: 100%;
-      height: 24px;
-      background: #1e293b;
+      height: 18px;
+      background: var(--bg);
+      border: 1px solid var(--border);
       border-radius: 999px;
       overflow: hidden;
-      border: 1px solid var(--border);
+      margin-top: 8px;
     }
 
     .progress-fill {
@@ -194,48 +332,69 @@
       background: var(--red);
     }
 
-    /* Quick-Select Tegels */
-    .quick-grid {
+    .led-row {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
-      gap: 10px;
-      margin-bottom: 16px;
+      grid-template-columns: repeat(24, 1fr);
+      gap: 4px;
+      padding: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 14px;
     }
 
-    .quick-btn {
-      background: var(--panel-2);
+    .led-dot {
+      height: 12px;
+      border-radius: 999px;
+      background: var(--yellow);
+    }
+
+    .led-dot.done {
+      background: var(--green);
+    }
+
+    /* Snelkeuze tegels */
+    .quick-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .chip-btn {
+      background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 14px 10px;
-      min-height: 54px;
-      border-radius: 10px;
-      font-size: 1rem;
+      padding: 9px 13px;
+      min-height: 40px;
+      border-radius: 8px;
       font-weight: 700;
+      font-size: 0.9rem;
       cursor: pointer;
     }
 
-    .quick-btn:hover,
-    .quick-btn.selected {
-      background: var(--accent-dark);
+    .chip-btn:hover,
+    .chip-btn.active {
+      background: var(--primary);
       border-color: #7dd3fc;
     }
 
     /* Formulieren */
     .form-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 14px;
-      margin-bottom: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
     }
 
     .field {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
 
     .field label {
-      font-size: 0.9rem;
+      font-size: 0.82rem;
       font-weight: 600;
       color: #cbd5e1;
     }
@@ -243,52 +402,34 @@
     input,
     select,
     textarea {
-      background: #0f172a;
+      background: var(--bg);
       color: var(--text);
-      border: 1px solid #475569;
-      border-radius: 10px;
-      padding: 11px 12px;
-      font-size: 1rem;
+      border: 1px solid #33486e;
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 0.95rem;
       width: 100%;
     }
 
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
     textarea {
-      min-height: 80px;
+      min-height: 76px;
       resize: vertical;
     }
 
-    .btn {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      border-radius: 10px;
-      padding: 13px 20px;
-      min-height: 48px;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn:hover {
-      background: var(--accent-dark);
-    }
-
-    .btn-secondary {
-      background: #334155;
-      color: #f8fafc;
-    }
-
-    .btn-secondary:hover {
-      background: #475569;
-    }
-
-    /* Status Badges (UF / Bloeddruk / Vervoer) */
+    /* Badges */
     .badge {
       display: inline-block;
-      padding: 5px 10px;
-      border-radius: 8px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      font-size: 0.8rem;
       font-weight: 700;
-      font-size: 0.9rem;
     }
 
     .badge-green {
@@ -315,18 +456,9 @@
       border: 1px solid var(--yellow);
     }
 
-    .uf-banner {
-      padding: 12px 14px;
-      border-radius: 10px;
-      margin-bottom: 16px;
-      font-weight: 700;
-      font-size: 1rem;
-    }
-
     /* Tabellen */
     .table-wrap {
       overflow-x: auto;
-      margin-top: 16px;
       border: 1px solid var(--border);
       border-radius: 10px;
     }
@@ -334,45 +466,80 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
     }
 
     th,
     td {
-      padding: 11px 12px;
+      padding: 10px 12px;
       text-align: left;
-      border-bottom: 1px solid #293548;
+      border-bottom: 1px solid #1e2d47;
       white-space: nowrap;
     }
 
     th {
-      background: #0b1120;
-      color: #e2e8f0;
-      font-weight: 700;
+      background: var(--bg);
+      color: #cbd5e1;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
     }
 
     tr:nth-child(even) td {
-      background: rgba(255, 255, 255, 0.02);
+      background: rgba(255, 255, 255, 0.015);
+    }
+
+    .row-alert td {
+      background: rgba(220, 38, 38, 0.14) !important;
+    }
+
+    .row-ok td {
+      background: rgba(22, 163, 74, 0.1) !important;
     }
 
     input[type="checkbox"] {
-      width: 22px;
-      height: 22px;
+      width: 20px;
+      height: 20px;
       cursor: pointer;
+    }
+
+    /* URL Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      width: 100%;
+      max-width: 560px;
     }
 
     .toast {
       position: fixed;
       bottom: 18px;
       right: 18px;
-      background: #0284c7;
+      background: var(--primary);
       color: #fff;
-      padding: 14px 18px;
-      border-radius: 12px;
+      padding: 12px 16px;
+      border-radius: 10px;
       font-weight: 700;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
       display: none;
-      z-index: 50;
+      z-index: 80;
     }
 
     .toast.error {
@@ -381,439 +548,608 @@
   </style>
 </head>
 <body>
-  <header>
-    <div>
-      <h1>L. Wagt — Gezondheid, Vervoer &amp; Archief</h1>
-      <div class="sub">Centraal dashboard gekoppeld aan Google Sheets &amp; Apps Script</div>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">📊</div>
+      <div>
+        <div class="brand-title">L. Wagt — Gezondheid, Vervoer &amp; Archief</div>
+        <div class="brand-sub">Uniform donker dashboard • Gesynchroniseerd met Google Sheets</div>
+      </div>
     </div>
-    <div class="status-bar">
-      <span id="connStatus" class="status-pill">Verbinden...</span>
-      <button class="btn btn-secondary" style="padding: 8px 14px; min-height: 38px;" onclick="refreshAll()">Vernieuwen</button>
+    <div class="topbar-actions">
+      <span id="syncPill" class="pill warn">Verbinden...</span>
+      <button class="btn btn-ghost btn-sm" onclick="openUrlModal()">URL</button>
+      <button class="btn btn-ghost btn-sm" onclick="refreshAll()">Sync</button>
     </div>
   </header>
 
   <div class="container">
-    <!-- 7 Hoofdtegels -->
-    <nav class="tile-grid" aria-label="Modules">
-      <button class="nav-tile active" data-tab="vocht" onclick="switchTab('vocht')">
-        <span class="icon">💧</span>
-        <span>Vocht</span>
+    <!-- Hoofdnavigatie in hetzelfde donkere tegel-design -->
+    <nav class="module-nav" aria-label="Modules">
+      <button class="module-tab active" data-mod="vocht" onclick="switchModule('vocht')">
+        <span>💧 Vocht Monitor</span>
       </button>
-      <button class="nav-tile" data-tab="voeding" onclick="switchTab('voeding')">
-        <span class="icon">🥗</span>
-        <span>Voeding</span>
+      <button class="module-tab" data-mod="voeding" onclick="switchModule('voeding')">
+        <span>🥗 Voeding (NEVO)</span>
       </button>
-      <button class="nav-tile" data-tab="taxi" onclick="switchTab('taxi')">
-        <span class="icon">🚕</span>
-        <span>Taxi</span>
+      <button class="module-tab" data-mod="taxi" onclick="switchModule('taxi')">
+        <span>🚕 Taxi &amp; Vervoer</span>
       </button>
-      <button class="nav-tile" data-tab="bloeddruk" onclick="switchTab('bloeddruk')">
-        <span class="icon">❤️</span>
-        <span>Bloeddruk</span>
+      <button class="module-tab" data-mod="bloeddruk" onclick="switchModule('bloeddruk')">
+        <span>❤️ Bloeddruk</span>
       </button>
-      <button class="nav-tile" data-tab="medicatie" onclick="switchTab('medicatie')">
-        <span class="icon">💊</span>
-        <span>Medicatie</span>
+      <button class="module-tab" data-mod="medicatie" onclick="switchModule('medicatie')">
+        <span>💊 Medicatie</span>
       </button>
-      <button class="nav-tile" data-tab="dialyse" onclick="switchTab('dialyse')">
-        <span class="icon">🩺</span>
-        <span>Dialyse</span>
+      <button class="module-tab" data-mod="dialyse" onclick="switchModule('dialyse')">
+        <span>🩺 Dialyse Beheer</span>
       </button>
-      <button class="nav-tile" data-tab="archief" onclick="switchTab('archief')">
-        <span class="icon">🗂️</span>
-        <span>Archief</span>
+      <button class="module-tab" data-mod="archief" onclick="switchModule('archief')">
+        <span>🗂️ Digitaal Archief</span>
       </button>
     </nav>
 
     <!-- 1. VOCHT MONITOR -->
-    <section id="tab-vocht" class="module-section active">
-      <div class="section-header">
-        <h2>💧 Vocht Monitor</h2>
-        <span id="vochtLimietLabel" class="badge badge-green">Daglimiet: 1000 ml</span>
-      </div>
-
-      <div class="progress-wrap">
-        <div class="progress-stats">
-          <span id="vochtTotaalTekst">Vandaag: 0 ml / 1000 ml</span>
-          <span id="vochtResterendTekst">Resterend: 1000 ml</span>
+    <section id="mod-vocht" class="view-panel active">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Vocht Monitor</div>
+          <span id="vochtDaglimietBadge" class="badge badge-green">Daglimiet: 1000 ml</span>
         </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <div class="kpi-label">Gedronken vandaag</div>
+            <div id="vochtGedronkenVal" class="kpi-val">0 ml</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Resterend / Over</div>
+            <div id="vochtRestVal" class="kpi-val">1000 ml</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Percentage daglimiet</div>
+            <div id="vochtPctVal" class="kpi-val">0%</div>
+          </div>
+        </div>
+
         <div class="progress-track">
-          <div id="vochtProgressFill" class="progress-fill"></div>
+          <div id="vochtBar" class="progress-fill"></div>
         </div>
       </div>
 
-      <div class="field" style="margin-bottom: 12px;">
-        <label>Snelle drankkeuze</label>
-        <div id="vochtDrankTiles" class="quick-grid"></div>
-      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Nieuwe vochtinname</div>
+          <button class="btn btn-ghost btn-sm" onclick="setNowFields('vochtDatum', 'vochtTijd')">Nu</button>
+        </div>
 
-      <div class="field" style="margin-bottom: 14px;">
-        <label>Snelle hoeveelheid (ml)</label>
-        <div id="vochtMlTiles" class="quick-grid"></div>
-      </div>
-
-      <div class="form-grid">
         <div class="field">
-          <label for="vochtProdukt">Produkt</label>
-          <input id="vochtProdukt" type="text" list="vochtProduktList" placeholder="Bijv. Koffie, Water, Thee" />
-          <datalist id="vochtProduktList"></datalist>
+          <label>Snelle drankkeuze</label>
+          <div id="vochtDrankChips" class="quick-row"></div>
         </div>
+
         <div class="field">
-          <label for="vochtHoeveelheid">Hoeveelheid (ml)</label>
-          <input id="vochtHoeveelheid" type="number" min="1" step="5" value="150" />
+          <label>Snelle hoeveelheid (ml)</label>
+          <div id="vochtMlChips" class="quick-row"></div>
         </div>
-        <div class="field" style="justify-content: flex-end;">
-          <button class="btn" onclick="submitVocht()">+ Vocht vastleggen</button>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="vochtDatum">Datum inname</label>
+            <input id="vochtDatum" type="text" />
+          </div>
+          <div class="field">
+            <label for="vochtTijd">Tijd inname</label>
+            <input id="vochtTijd" type="text" />
+          </div>
+          <div class="field">
+            <label for="vochtProdukt">Produkt</label>
+            <input id="vochtProdukt" type="text" list="vochtProduktDatalist" placeholder="Kies of typ produkt" />
+            <datalist id="vochtProduktDatalist"></datalist>
+          </div>
+          <div class="field">
+            <label for="vochtHoeveelheid">Hoeveelheid (ml)</label>
+            <input id="vochtHoeveelheid" type="number" min="1" step="5" value="150" />
+          </div>
         </div>
+
+        <button class="btn" onclick="submitVocht()">Opslaan in Vocht</button>
       </div>
 
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Datum</th>
-              <th>Tijd</th>
-              <th>Produkt</th>
-              <th>Hoeveelheid (ml)</th>
-              <th>Daglimiet (ml)</th>
-              <th>Over daglimiet (ml)</th>
-            </tr>
-          </thead>
-          <tbody id="vochtLogBody"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- 2. VOEDING & NEVO -->
-    <section id="tab-voeding" class="module-section">
-      <div class="section-header">
-        <h2>🥗 Voedingswaarden Tracker (NEVO)</h2>
-        <span id="voedingDagTotalen" class="badge badge-green">Vandaag: 0 g eiwit | 0 mg K | 0 mg P | 0 mg Na</span>
-      </div>
-
-      <div class="form-grid">
-        <div class="field">
-          <label for="voedingItem">Voedingsmiddel (NEVO)</label>
-          <input id="voedingItem" type="text" list="nevoDatalist" placeholder="Kies of typ een product" />
-          <datalist id="nevoDatalist"></datalist>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Overzicht vochtinname</div>
         </div>
-        <div class="field">
-          <label for="voedingGram">Hoeveelheid (g / ml)</label>
-          <input id="voedingGram" type="number" min="1" step="5" value="100" />
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Datum</th>
+                <th>Tijd</th>
+                <th>Produkt</th>
+                <th>Hoeveelheid (ml)</th>
+                <th>Daglimiet (ml)</th>
+                <th>Over daglimiet (ml)</th>
+              </tr>
+            </thead>
+            <tbody id="vochtTableBody"></tbody>
+          </table>
         </div>
-        <div class="field" style="justify-content: flex-end;">
-          <button class="btn" onclick="submitVoeding()">+ Voeding toevoegen</button>
-        </div>
-      </div>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Datum</th>
-              <th>Tijd</th>
-              <th>Voedingsmiddel</th>
-              <th>Hoeveelheid</th>
-              <th>Kalium (mg)</th>
-              <th>Fosfaat (mg)</th>
-              <th>Natrium (mg)</th>
-              <th>Eiwitten (g)</th>
-            </tr>
-          </thead>
-          <tbody id="voedingLogBody"></tbody>
-        </table>
       </div>
     </section>
 
-    <!-- 3. TAXI / VERVOER -->
-    <section id="tab-taxi" class="module-section">
-      <div class="section-header">
-        <h2>🚕 Vervoer &amp; Taxi Beheer</h2>
-      </div>
-
-      <div class="form-grid">
-        <div class="field">
-          <label for="taxiBedrijf">Bedrijf / Type</label>
-          <select id="taxiBedrijf">
-            <option value="Prive">Prive</option>
-            <option value="Comtax">Comtax</option>
-            <option value="Bluecab">Bluecab</option>
-          </select>
+    <!-- 2. VOEDINGSWAARDEN TRACKER (NEVO) -->
+    <section id="mod-voeding" class="view-panel">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Voedingswaarden Tracker (NEVO)</div>
         </div>
-        <div class="field">
-          <label for="taxiChauffeur">Chauffeur</label>
-          <input id="taxiChauffeur" type="text" list="chauffeurList" placeholder="Luuk of Jenny" />
-          <datalist id="chauffeurList"></datalist>
-        </div>
-        <div class="field">
-          <label for="taxiNaar">Naar (Bestemming)</label>
-          <input id="taxiNaar" type="text" list="taxiNaarList" placeholder="Bijv. Dialysecentrum, Ziekenhuis" />
-          <datalist id="taxiNaarList"></datalist>
-        </div>
-        <div class="field">
-          <label for="taxiTussenstop">Tussenstop</label>
-          <input id="taxiTussenstop" type="text" placeholder="Optioneel" />
-        </div>
-        <div class="field">
-          <label for="taxiAfspraak">Afspraak datum/tijd</label>
-          <input id="taxiAfspraak" type="text" placeholder="Bijv. 12-12-2026 08:00" />
-        </div>
-        <div class="field">
-          <label for="taxiStart">Start datum/tijd</label>
-          <input id="taxiStart" type="text" placeholder="Bijv. 12-12-2026 07:30" />
-        </div>
-        <div class="field">
-          <label for="taxiStop">Stop datum/tijd</label>
-          <input id="taxiStop" type="text" placeholder="Bijv. 12-12-2026 12:30" />
-        </div>
-        <div class="field">
-          <label for="taxiHerhaling">Herhaling</label>
-          <select id="taxiHerhaling">
-            <option value="Eenmalig">Eenmalig</option>
-            <option value="Wekelijks">Wekelijks</option>
-            <option value="3x per week">3x per week</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="taxiStatus">Status</label>
-          <select id="taxiStatus">
-            <option value="Gepland">Gepland</option>
-            <option value="Onderweg">Onderweg</option>
-            <option value="Voltooid">Voltooid</option>
-          </select>
-        </div>
-        <div class="field" style="grid-column: span 2;">
-          <label for="taxiOpmerking">Opmerking</label>
-          <input id="taxiOpmerking" type="text" placeholder="Bijv. Rolstoel / bijzonderheden" />
-        </div>
-        <div class="field" style="justify-content: flex-end;">
-          <button class="btn" onclick="submitTaxi()">+ Rit opslaan</button>
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <div class="kpi-label">Kalium vandaag</div>
+            <div id="voedKVal" class="kpi-val">0 mg</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Fosfaat vandaag</div>
+            <div id="voedPVal" class="kpi-val">0 mg</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Natrium vandaag</div>
+            <div id="voedNaVal" class="kpi-val">0 mg</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Eiwitten vandaag</div>
+            <div id="voedEiwitVal" class="kpi-val">0 g</div>
+          </div>
         </div>
       </div>
 
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Status</th>
-              <th>Bedrijf</th>
-              <th>Chauffeur</th>
-              <th>Naar</th>
-              <th>Afspraak</th>
-              <th>Start</th>
-              <th>Stop</th>
-              <th>Opmerking</th>
-            </tr>
-          </thead>
-          <tbody id="taxiLogBody"></tbody>
-        </table>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Product toevoegen</div>
+          <button class="btn btn-ghost btn-sm" onclick="setNowFields('voedDatum', 'voedTijd')">Nu</button>
+        </div>
+        <div class="form-grid">
+          <div class="field" style="grid-column: span 2;">
+            <label for="voedNaam">Naam van het product (NEVO)</label>
+            <input id="voedNaam" type="text" list="nevoProductList" placeholder="Bijv. Griekse yoghurt, Banaan, Kipfilet gebakken" />
+            <datalist id="nevoProductList"></datalist>
+          </div>
+          <div class="field">
+            <label for="voedGram">Hoeveelheid (g/ml)</label>
+            <input id="voedGram" type="number" min="1" step="5" value="100" />
+          </div>
+          <div class="field">
+            <label for="voedDatum">Datum</label>
+            <input id="voedDatum" type="text" />
+          </div>
+          <div class="field">
+            <label for="voedTijd">Tijdstip</label>
+            <input id="voedTijd" type="text" />
+          </div>
+          <div class="field">
+            <label for="voedOpmerking">Bron / Opmerking</label>
+            <input id="voedOpmerking" type="text" placeholder="Bijv. Ontbijt, NEVO (RIVM)" />
+          </div>
+        </div>
+        <button class="btn btn-green" onclick="submitVoeding()">Opslaan in Google Spreadsheet</button>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Recente voedingsinvoer</div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Datum</th>
+                <th>Tijd</th>
+                <th>Voedingsmiddel</th>
+                <th>Hoeveelheid</th>
+                <th>Kalium (mg)</th>
+                <th>Fosfaat (mg)</th>
+                <th>Natrium (mg)</th>
+                <th>Eiwitten (g)</th>
+              </tr>
+            </thead>
+            <tbody id="voedingTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. TAXI & VERVOER -->
+    <section id="mod-taxi" class="view-panel">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Taxi &amp; Vervoer Beheer</div>
+          <span class="badge badge-yellow">Prive (Luuk / Jenny) = geel</span>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="taxiBedrijf">Bedrijf</label>
+            <select id="taxiBedrijf">
+              <option value="Prive">Prive</option>
+              <option value="Comtax">Comtax</option>
+              <option value="Bluecab">Bluecab</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="taxiChauffeur">Chauffeur</label>
+            <input id="taxiChauffeur" type="text" list="taxiChauffeurList" placeholder="Luuk of Jenny" />
+            <datalist id="taxiChauffeurList"></datalist>
+          </div>
+          <div class="field">
+            <label for="taxiNaar">Naar</label>
+            <input id="taxiNaar" type="text" list="taxiNaarDatalist" placeholder="Bestemming" />
+            <datalist id="taxiNaarDatalist"></datalist>
+          </div>
+          <div class="field">
+            <label for="taxiTussenstop">Tussenstop</label>
+            <input id="taxiTussenstop" type="text" placeholder="Optioneel" />
+          </div>
+          <div class="field">
+            <label for="taxiAfspraak">Afspraak datum/tijd</label>
+            <input id="taxiAfspraak" type="text" placeholder="dd-mm-jjjj uu:mm" />
+          </div>
+          <div class="field">
+            <label for="taxiStart">Start datum/tijd</label>
+            <input id="taxiStart" type="text" placeholder="dd-mm-jjjj uu:mm" />
+          </div>
+          <div class="field">
+            <label for="taxiStop">Stop datum/tijd</label>
+            <input id="taxiStop" type="text" placeholder="dd-mm-jjjj uu:mm" />
+          </div>
+          <div class="field">
+            <label for="taxiHerhaling">Herhaling</label>
+            <select id="taxiHerhaling">
+              <option value="Eenmalig">Eenmalig</option>
+              <option value="Om de dag">Om de dag</option>
+              <option value="Wekelijks">Wekelijks</option>
+              <option value="3x per week">3x per week</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="taxiStatus">Status</label>
+            <select id="taxiStatus">
+              <option value="Gepland">Gepland</option>
+              <option value="Actief">Actief</option>
+              <option value="Voltooid">Voltooid</option>
+            </select>
+          </div>
+          <div class="field" style="grid-column: span 2;">
+            <label for="taxiOpmerking">Opmerking</label>
+            <input id="taxiOpmerking" type="text" placeholder="Bijzonderheden" />
+          </div>
+        </div>
+
+        <button class="btn" onclick="submitTaxi()">Rit opslaan</button>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Rittenoverzicht</div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Status</th>
+                <th>Bedrijf</th>
+                <th>Chauffeur</th>
+                <th>Naar</th>
+                <th>Afspraak</th>
+                <th>Start</th>
+                <th>Stop</th>
+                <th>Opmerking</th>
+              </tr>
+            </thead>
+            <tbody id="taxiTableBody"></tbody>
+          </table>
+        </div>
       </div>
     </section>
 
     <!-- 4. BLOEDDRUK & HARTSLAG -->
-    <section id="tab-bloeddruk" class="module-section">
-      <div class="section-header">
-        <h2>❤️ Bloeddruk &amp; Hartslag</h2>
+    <section id="mod-bloeddruk" class="view-panel">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Bloeddruk &amp; Hartslag</div>
+          <span id="bpLiveBadge" class="badge badge-green">Klaar voor meting</span>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="bpDatum">Datum</label>
+            <input id="bpDatum" type="text" />
+          </div>
+          <div class="field">
+            <label for="bpTijd">Tijd</label>
+            <input id="bpTijd" type="text" />
+          </div>
+          <div class="field">
+            <label for="bpBoven">Bovendruk</label>
+            <input id="bpBoven" type="number" min="50" max="260" placeholder="125" oninput="updateBpLiveBadge()" />
+          </div>
+          <div class="field">
+            <label for="bpOnder">Onderdruk</label>
+            <input id="bpOnder" type="number" min="30" max="160" placeholder="78" oninput="updateBpLiveBadge()" />
+          </div>
+          <div class="field">
+            <label for="bpHartslag">Hartslag</label>
+            <input id="bpHartslag" type="number" min="25" max="220" placeholder="68" oninput="updateBpLiveBadge()" />
+          </div>
+        </div>
+
+        <button class="btn btn-green" onclick="submitBloeddruk()">Opslaan op regel 2</button>
       </div>
 
-      <div class="form-grid">
-        <div class="field">
-          <label for="bpBoven">Bovendruk (mmHg)</label>
-          <input id="bpBoven" type="number" min="50" max="260" placeholder="Bijv. 128" oninput="updateBpPreview()" />
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Metingen overzicht</div>
         </div>
-        <div class="field">
-          <label for="bpOnder">Onderdruk (mmHg)</label>
-          <input id="bpOnder" type="number" min="30" max="160" placeholder="Bijv. 78" oninput="updateBpPreview()" />
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Regel</th>
+                <th>Datum</th>
+                <th>Tijd</th>
+                <th>Bovendruk</th>
+                <th>Onderdruk</th>
+                <th>Hartslag</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="bpTableBody"></tbody>
+          </table>
         </div>
-        <div class="field">
-          <label for="bpHartslag">Hartslag (bpm)</label>
-          <input id="bpHartslag" type="number" min="25" max="220" placeholder="Bijv. 68" oninput="updateBpPreview()" />
-        </div>
-        <div class="field" style="justify-content: flex-end;">
-          <button class="btn" onclick="submitBloeddruk()">+ Meting opslaan</button>
-        </div>
-      </div>
-
-      <div id="bpPreviewBadge" style="margin-bottom: 12px;"></div>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Datum</th>
-              <th>Tijd</th>
-              <th>Bovendruk</th>
-              <th>Onderdruk</th>
-              <th>Hartslag</th>
-              <th>Indicatie</th>
-            </tr>
-          </thead>
-          <tbody id="bpLogBody"></tbody>
-        </table>
       </div>
     </section>
 
     <!-- 5. MEDICATIE BEHEER -->
-    <section id="tab-medicatie" class="module-section">
-      <div class="section-header">
-        <h2>💊 Medicatie Beheer &amp; Dagformulier</h2>
+    <section id="mod-medicatie" class="view-panel">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">L. Wagt — Medicatie Beheer</div>
+          <span id="medVoortgangBadge" class="badge badge-green">0 / 0 ingenomen</span>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <div class="kpi-label">Actief vandaag</div>
+            <div id="medTotaalVal" class="kpi-val">0</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Ingenomen</div>
+            <div id="medGedaanVal" class="kpi-val" style="color:#4ade80;">0</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Nog te nemen</div>
+            <div id="medOpenVal" class="kpi-val" style="color:#facc15;">0</div>
+          </div>
+        </div>
       </div>
 
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Ingenomen</th>
-              <th>Blok</th>
-              <th>Tijd</th>
-              <th>Medicijnnaam</th>
-              <th>Sterkte</th>
-              <th>Inname</th>
-              <th>Tijdstempel</th>
-            </tr>
-          </thead>
-          <tbody id="dagformulierBody"></tbody>
-        </table>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Dagformulier</div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Ingenomen</th>
+                <th>Blok</th>
+                <th>Tijd</th>
+                <th>Medicijnnaam</th>
+                <th>Sterkte</th>
+                <th>Inname</th>
+                <th>Tijdstempel</th>
+              </tr>
+            </thead>
+            <tbody id="medTableBody"></tbody>
+          </table>
+        </div>
       </div>
     </section>
 
     <!-- 6. DIALYSE BEHEER SYSTEEM -->
-    <section id="tab-dialyse" class="module-section">
-      <div class="section-header">
-        <h2>🩺 Dialyse Beheer Systeem</h2>
+    <section id="mod-dialyse" class="view-panel">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Dialyse Beheer</div>
+          <span id="dialUfBadge" class="badge badge-green">UF advies: — L</span>
+        </div>
+
+        <div class="led-row" id="dialLedRow" aria-label="Sessie LED-balk"></div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="dialStatus">Status</label>
+            <select id="dialStatus">
+              <option value="Open">Open</option>
+              <option value="Actief">Actief</option>
+              <option value="Voltooid">Voltooid</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="dialHerhalen">Herhalen</label>
+            <select id="dialHerhalen">
+              <option value="Om de dag">Om de dag</option>
+              <option value="3x per week">3x per week</option>
+              <option value="Eenmalig">Eenmalig</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="dialAfspraak">Afspraak datum/tijd</label>
+            <input id="dialAfspraak" type="text" placeholder="dd-mm-jjjj 08:00" />
+          </div>
+          <div class="field">
+            <label for="dialPre">Pre gewicht (kg)</label>
+            <input id="dialPre" type="number" step="0.1" placeholder="0.0" oninput="calcDialUf()" />
+          </div>
+          <div class="field">
+            <label for="dialDroog">Droog gewicht (kg)</label>
+            <input id="dialDroog" type="number" step="0.1" value="118.0" oninput="calcDialUf()" />
+          </div>
+          <div class="field">
+            <label for="dialPost">Post gewicht (kg)</label>
+            <input id="dialPost" type="number" step="0.1" placeholder="0.0" />
+          </div>
+          <div class="field">
+            <label for="dialUfIngesteld">UF ingesteld (L)</label>
+            <input id="dialUfIngesteld" type="number" step="0.1" placeholder="0.0" />
+          </div>
+          <div class="field">
+            <label for="dialUfWerkelijk">UF werkelijk (L)</label>
+            <input id="dialUfWerkelijk" type="number" step="0.1" placeholder="0.0" />
+          </div>
+          <div class="field">
+            <label for="dialKant">Kant</label>
+            <input id="dialKant" type="text" placeholder="Links / Rechts" />
+          </div>
+          <div class="field">
+            <label for="dialBed">Bed</label>
+            <input id="dialBed" type="text" placeholder="Bednummer" />
+          </div>
+          <div class="field">
+            <label for="dialMachine">Machine</label>
+            <input id="dialMachine" type="text" placeholder="Machinenummer" />
+          </div>
+          <div class="field">
+            <label for="dialVerpleging">Verpleging</label>
+            <input id="dialVerpleging" type="text" list="dialVerplegingList" placeholder="Kies of typ naam" />
+            <datalist id="dialVerplegingList"></datalist>
+          </div>
+          <div class="field" style="grid-column: span 2;">
+            <label for="dialVerslag">Verslag</label>
+            <input id="dialVerslag" type="text" placeholder="Notities sessie" />
+          </div>
+        </div>
+
+        <button class="btn" onclick="submitDialyse()">Opslaan &amp; Kies</button>
       </div>
 
-      <div id="ufAdviesBanner" class="uf-banner badge-green">
-        UF-advies: vul Pre gewicht en Droog gewicht in (formule: Pre - Droog + 0,3)
-      </div>
-
-      <div class="form-grid">
-        <div class="field">
-          <label for="dialPre">Pre gewicht (kg)</label>
-          <input id="dialPre" type="number" step="0.1" placeholder="Bijv. 121.0" oninput="berekenUfAdvies()" />
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Dialyse overzicht</div>
         </div>
-        <div class="field">
-          <label for="dialDroog">Droog gewicht (kg)</label>
-          <input id="dialDroog" type="number" step="0.1" value="118.0" oninput="berekenUfAdvies()" />
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Status</th>
+                <th>Afspraak</th>
+                <th>Verpleging</th>
+                <th>Pre</th>
+                <th>Droog</th>
+                <th>UF Advies</th>
+                <th>UF Werkelijk</th>
+                <th>Verslag</th>
+              </tr>
+            </thead>
+            <tbody id="dialTableBody"></tbody>
+          </table>
         </div>
-        <div class="field">
-          <label for="dialPost">Post gewicht (kg)</label>
-          <input id="dialPost" type="number" step="0.1" placeholder="Bijv. 118.2" />
-        </div>
-        <div class="field">
-          <label for="dialUfIngesteld">UF ingesteld (L)</label>
-          <input id="dialUfIngesteld" type="number" step="0.1" placeholder="Bijv. 3.3" />
-        </div>
-        <div class="field">
-          <label for="dialUfWerkelijk">UF werkelijk (L)</label>
-          <input id="dialUfWerkelijk" type="number" step="0.1" placeholder="Bijv. 3.2" />
-        </div>
-        <div class="field">
-          <label for="dialVerpleging">Verpleging</label>
-          <input id="dialVerpleging" type="text" list="verplegingList" placeholder="Naam verpleegkundige" />
-          <datalist id="verplegingList"></datalist>
-        </div>
-        <div class="field">
-          <label for="dialKant">Kant</label>
-          <input id="dialKant" type="text" placeholder="Links / Rechts" />
-        </div>
-        <div class="field">
-          <label for="dialBed">Bed</label>
-          <input id="dialBed" type="text" placeholder="Bednummer" />
-        </div>
-        <div class="field">
-          <label for="dialMachine">Machine</label>
-          <input id="dialMachine" type="text" placeholder="Machinenummer" />
-        </div>
-        <div class="field">
-          <label for="dialAfspraak">Afspraak datum/tijd</label>
-          <input id="dialAfspraak" type="text" placeholder="Bijv. 12-12-2026 08:00" />
-        </div>
-        <div class="field">
-          <label for="dialHerhalen">Herhalen</label>
-          <input id="dialHerhalen" type="text" value="Om de dag" />
-        </div>
-        <div class="field" style="grid-column: span 2;">
-          <label for="dialVerslag">Verslag / Bijzonderheden</label>
-          <input id="dialVerslag" type="text" placeholder="Notities sessie, bloeddruk, shunt..." />
-        </div>
-        <div class="field" style="justify-content: flex-end;">
-          <button class="btn" onclick="submitDialyse()">+ Dialysesessie opslaan</button>
-        </div>
-      </div>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Afspraak</th>
-              <th>Verpleging</th>
-              <th>Pre</th>
-              <th>Post</th>
-              <th>Droog</th>
-              <th>UF Advies</th>
-              <th>UF Werkelijk</th>
-              <th>Verslag</th>
-            </tr>
-          </thead>
-          <tbody id="dialyseLogBody"></tbody>
-        </table>
       </div>
     </section>
 
     <!-- 7. DIGITAAL ARCHIEF -->
-    <section id="tab-archief" class="module-section">
-      <div class="section-header">
-        <h2>🗂️ Digitaal Archief</h2>
+    <section id="mod-archief" class="view-panel">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Digitaal Archief</div>
+          <span class="badge badge-green">Gereed</span>
+        </div>
+
+        <div class="quick-row" id="archAfdelingChips">
+          <button type="button" class="chip-btn" onclick="pickAfdeling('Cardiologie')">📁 Cardiologie</button>
+          <button type="button" class="chip-btn" onclick="pickAfdeling('Dialyse kliniek Emmen')">📁 Dialyse kliniek Emmen</button>
+          <button type="button" class="chip-btn" onclick="pickAfdeling('Huisarts')">📁 Huisarts</button>
+          <button type="button" class="chip-btn" onclick="pickAfdeling('Nefrologie')">📁 Nefrologie</button>
+          <button type="button" class="chip-btn" onclick="pickAfdeling('Prive')">📁 Prive</button>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="archAfdeling">Afdeling</label>
+            <input id="archAfdeling" type="text" placeholder="Afdeling" />
+          </div>
+          <div class="field">
+            <label for="archDocNaam">Documentnaam</label>
+            <input id="archDocNaam" type="text" placeholder="Bijv. Verslag / Labuitslag" />
+          </div>
+          <div class="field">
+            <label for="archType">Bestandstype</label>
+            <input id="archType" type="text" value="Notitie / Scan" />
+          </div>
+          <div class="field" style="grid-column: span 2;">
+            <label for="archLink">Drive Link / ID</label>
+            <input id="archLink" type="text" placeholder="https://drive.google.com/..." />
+          </div>
+        </div>
+
+        <div class="quick-row">
+          <button class="btn btn-green" onclick="submitArchief('Scan / Upload')">Scannen / Upload</button>
+          <button class="btn btn-orange" onclick="submitArchief('Notitie / Verslag')">Notitie / Verslag</button>
+        </div>
       </div>
 
-      <div class="form-grid">
-        <div class="field">
-          <label for="archAfdeling">Afdeling</label>
-          <input id="archAfdeling" type="text" placeholder="Bijv. Nefrologie, Vervoer, Administratie" />
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Gearchiveerde items</div>
         </div>
-        <div class="field">
-          <label for="archDocNaam">Documentnaam</label>
-          <input id="archDocNaam" type="text" placeholder="Bijv. Uitslag lab december" />
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Datum</th>
+                <th>Afdeling</th>
+                <th>Documentnaam</th>
+                <th>Auteur</th>
+                <th>Type</th>
+                <th>Link</th>
+              </tr>
+            </thead>
+            <tbody id="archTableBody"></tbody>
+          </table>
         </div>
-        <div class="field">
-          <label for="archType">Bestandstype</label>
-          <input id="archType" type="text" placeholder="PDF / Scan / Foto" />
-        </div>
-        <div class="field" style="grid-column: span 2;">
-          <label for="archLink">Drive Link / ID</label>
-          <input id="archLink" type="text" placeholder="https://drive.google.com/..." />
-        </div>
-        <div class="field" style="justify-content: flex-end;">
-          <button class="btn" onclick="submitArchief()">+ Document vastleggen</button>
-        </div>
-      </div>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Datum</th>
-              <th>Afdeling</th>
-              <th>Documentnaam</th>
-              <th>Auteur</th>
-              <th>Type</th>
-              <th>Link</th>
-            </tr>
-          </thead>
-          <tbody id="archiefLogBody"></tbody>
-        </table>
       </div>
     </section>
+  </div>
+
+  <!-- URL Modal -->
+  <div id="urlModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="card-header">
+        <div class="card-title">Google Apps Script Web-App URL</div>
+        <button class="btn btn-ghost btn-sm" onclick="closeUrlModal()">Sluiten</button>
+      </div>
+      <div class="field" style="margin-bottom: 12px;">
+        <label for="webAppUrlInput">Web-App URL (/exec)</label>
+        <input id="webAppUrlInput" type="text" />
+      </div>
+      <div class="quick-row">
+        <button class="btn" onclick="saveWebAppUrl()">Opslaan &amp; Verbinden</button>
+        <button class="btn btn-ghost" onclick="resetWebAppUrl()">Standaard URL herstellen</button>
+      </div>
+    </div>
   </div>
 
   <div id="toast" class="toast"></div>
 
   <script>
-    // Vul hier eventueel je Web-app URL in als je deze HTML los van het Apps Script venster opent.
-    const WEB_APP_URL = "";
+    const DEFAULT_WEB_APP_URL =
+      "https://script.google.com/macros/s/AKfycbxacuXokdDKp9RUP_HaB4QzlqH3wL6bkFuzTXpUv83_ZfuIM1zx-uQh7sD33hQbAnYI/exec";
 
-    let APP_STATE = {
+    function getWebAppUrl() {
+      return (localStorage.getItem("LWAGT_WEB_APP_URL") || DEFAULT_WEB_APP_URL).trim();
+    }
+
+    let STATE = {
       instellingen: {
         vochtProducten: ["Koffie", "Thee", "Water", "Ranja", "Frisdrank", "Toetje", "Waterijsje"],
         vochtHoeveelheden: [50, 100, 125, 150, 200, 250, 300, 500],
@@ -842,19 +1178,39 @@
       clearTimeout(window._toastTimer);
       window._toastTimer = setTimeout(() => {
         el.style.display = "none";
-      }, 3200);
+      }, 3000);
     }
 
-    function setConnStatus(text, ok) {
-      const el = document.getElementById("connStatus");
+    function setSyncPill(text, ok) {
+      const el = document.getElementById("syncPill");
       el.textContent = text;
-      el.style.background = ok ? "rgba(22, 163, 74, 0.35)" : "rgba(220, 38, 38, 0.35)";
+      el.className = ok ? "pill ok" : "pill warn";
     }
 
-    /**
-     * Roept backend aan via google.script.run (binnen Apps Script) of fetch (extern).
-     */
-    function callBackend(action, payload) {
+    function openUrlModal() {
+      document.getElementById("webAppUrlInput").value = getWebAppUrl();
+      document.getElementById("urlModal").classList.add("open");
+    }
+
+    function closeUrlModal() {
+      document.getElementById("urlModal").classList.remove("open");
+    }
+
+    function saveWebAppUrl() {
+      const val = document.getElementById("webAppUrlInput").value.trim();
+      if (!val) return showToast("Vul een geldige URL in.", true);
+      localStorage.setItem("LWAGT_WEB_APP_URL", val);
+      closeUrlModal();
+      refreshAll();
+    }
+
+    function resetWebAppUrl() {
+      localStorage.setItem("LWAGT_WEB_APP_URL", DEFAULT_WEB_APP_URL);
+      document.getElementById("webAppUrlInput").value = DEFAULT_WEB_APP_URL;
+      showToast("Standaard URL hersteld");
+    }
+
+    function callApi(action, payload) {
       payload = payload || {};
       return new Promise((resolve, reject) => {
         if (window.google && window.google.script && window.google.script.run) {
@@ -865,54 +1221,73 @@
           return;
         }
 
-        if (!WEB_APP_URL) {
-          reject(new Error("Geen google.script.run beschikbaar en WEB_APP_URL is leeg."));
-          return;
-        }
-
-        fetch(WEB_APP_URL, {
+        const url = getWebAppUrl();
+        fetch(url, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({ action: action, payload: payload })
         })
           .then((r) => r.json())
           .then((json) => {
-            if (!json.ok) reject(new Error(json.error || "Backend fout"));
-            else resolve(json.result);
+            if (!json || json.ok === false) {
+              reject(new Error((json && json.error) || "Fout bij communicatie met Google Apps Script"));
+            } else {
+              resolve(json.result !== undefined ? json.result : json.data);
+            }
           })
           .catch((err) => reject(err));
       });
     }
 
-    function switchTab(tabName) {
-      document.querySelectorAll(".nav-tile").forEach((btn) => {
-        btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName);
+    function switchModule(modName) {
+      document.querySelectorAll(".module-tab").forEach((b) => {
+        b.classList.toggle("active", b.getAttribute("data-mod") === modName);
       });
-      document.querySelectorAll(".module-section").forEach((sec) => {
-        sec.classList.toggle("active", sec.id === "tab-" + tabName);
+      document.querySelectorAll(".view-panel").forEach((p) => {
+        p.classList.toggle("active", p.id === "mod-" + modName);
       });
     }
 
-    function getTodayNL() {
+    function nowDateNL() {
       const d = new Date();
-      const dd = String(d.getDate()).padStart(2, "0");
-      const mm = String(d.getMonth() + 1).padStart(2, "0");
-      const yyyy = d.getFullYear();
-      return dd + "-" + mm + "-" + yyyy;
+      return [
+        String(d.getDate()).padStart(2, "0"),
+        String(d.getMonth() + 1).padStart(2, "0"),
+        d.getFullYear()
+      ].join("-");
+    }
+
+    function nowTimeNL() {
+      const d = new Date();
+      return [
+        String(d.getHours()).padStart(2, "0"),
+        String(d.getMinutes()).padStart(2, "0")
+      ].join(":");
+    }
+
+    function setNowFields(dateId, timeId) {
+      if (dateId && document.getElementById(dateId)) document.getElementById(dateId).value = nowDateNL();
+      if (timeId && document.getElementById(timeId)) document.getElementById(timeId).value = nowTimeNL();
+    }
+
+    function initDateTimeDefaults() {
+      setNowFields("vochtDatum", "vochtTijd");
+      setNowFields("voedDatum", "voedTijd");
+      setNowFields("bpDatum", "bpTijd");
     }
 
     function refreshAll() {
-      setConnStatus("Synchroniseren...", true);
-      callBackend("getInitialData", {})
+      setSyncPill("Synchroniseren...", true);
+      callApi("getInitialData", {})
         .then((data) => {
-          if (data) APP_STATE = Object.assign(APP_STATE, data);
+          if (data) STATE = Object.assign(STATE, data);
           renderAll();
-          setConnStatus("Verbonden", true);
+          setSyncPill("Verbonden", true);
         })
         .catch((err) => {
-          setConnStatus("Offline / Lokale weergave", false);
+          setSyncPill("Geen verbinding", false);
           renderAll();
-          showToast(err.message || "Kon gegevens niet laden", true);
+          showToast(err.message || "Synchronisatie mislukt", true);
         });
     }
 
@@ -926,66 +1301,68 @@
       renderArchief();
     }
 
-    /* VOCHT */
+    /* 1. VOCHT */
     function renderVocht() {
-      const inst = APP_STATE.instellingen || {};
+      const inst = STATE.instellingen || {};
       const limiet = Number(inst.daglimietMl || 1000);
       const drankjes = inst.vochtProducten || ["Koffie", "Thee", "Water"];
-      const mlOpties = inst.vochtHoeveelheden || [100, 150, 200, 250];
+      const mlList = inst.vochtHoeveelheden || [100, 150, 200, 250];
 
-      document.getElementById("vochtLimietLabel").textContent = "Daglimiet: " + limiet + " ml";
+      document.getElementById("vochtDaglimietBadge").textContent = `Daglimiet: ${limiet} ml`;
+      document.getElementById("vochtProduktDatalist").innerHTML = drankjes
+        .map((d) => `<option value="${d}"></option>`)
+        .join("");
 
-      const drankContainer = document.getElementById("vochtDrankTiles");
-      drankContainer.innerHTML = "";
-      drankjes.forEach((drank) => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "quick-btn";
-        b.textContent = drank;
-        b.onclick = () => {
-          document.getElementById("vochtProdukt").value = drank;
-          drankContainer.querySelectorAll(".quick-btn").forEach((x) => x.classList.remove("selected"));
-          b.classList.add("selected");
+      const drankChips = document.getElementById("vochtDrankChips");
+      drankChips.innerHTML = "";
+      drankjes.forEach((d) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip-btn";
+        btn.textContent = d;
+        btn.onclick = () => {
+          document.getElementById("vochtProdukt").value = d;
+          drankChips.querySelectorAll(".chip-btn").forEach((x) => x.classList.remove("active"));
+          btn.classList.add("active");
         };
-        drankContainer.appendChild(b);
+        drankChips.appendChild(btn);
       });
 
-      const mlContainer = document.getElementById("vochtMlTiles");
-      mlContainer.innerHTML = "";
-      mlOpties.forEach((ml) => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "quick-btn";
-        b.textContent = ml + " ml";
-        b.onclick = () => {
+      const mlChips = document.getElementById("vochtMlChips");
+      mlChips.innerHTML = "";
+      mlList.forEach((ml) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip-btn";
+        btn.textContent = `${ml} ml`;
+        btn.onclick = () => {
           document.getElementById("vochtHoeveelheid").value = ml;
-          mlContainer.querySelectorAll(".quick-btn").forEach((x) => x.classList.remove("selected"));
-          b.classList.add("selected");
+          mlChips.querySelectorAll(".chip-btn").forEach((x) => x.classList.remove("active"));
+          btn.classList.add("active");
         };
-        mlContainer.appendChild(b);
+        mlChips.appendChild(btn);
       });
 
-      const dl = document.getElementById("vochtProduktList");
-      dl.innerHTML = drankjes.map((d) => `<option value="${d}"></option>`).join("");
+      const today = nowDateNL();
+      const logs = STATE.vocht || [];
+      const gedronken = logs
+        .filter((x) => x.datum === today)
+        .reduce((s, x) => s + Number(x.hoeveelheid || 0), 0);
 
-      const today = getTodayNL();
-      const logs = APP_STATE.vocht || [];
-      const todayTotal = logs
-        .filter((item) => item.datum === today)
-        .reduce((sum, item) => sum + Number(item.hoeveelheid || 0), 0);
+      const pct = Math.min(100, Math.round((gedronken / limiet) * 100));
+      const rest = limiet - gedronken;
 
-      const pct = Math.min(100, Math.round((todayTotal / limiet) * 100));
-      const fill = document.getElementById("vochtProgressFill");
-      fill.style.width = pct + "%";
-      fill.className = "progress-fill" + (todayTotal > limiet ? " over" : todayTotal >= limiet * 0.85 ? " warn" : "");
+      document.getElementById("vochtGedronkenVal").textContent = `${gedronken} ml`;
+      document.getElementById("vochtRestVal").textContent =
+        rest >= 0 ? `${rest} ml` : `+${Math.abs(rest)} ml over`;
+      document.getElementById("vochtPctVal").textContent = `${pct}%`;
 
-      document.getElementById("vochtTotaalTekst").textContent = `Vandaag: ${todayTotal} ml / ${limiet} ml`;
-      const rest = limiet - todayTotal;
-      document.getElementById("vochtResterendTekst").textContent =
-        rest >= 0 ? `Resterend: ${rest} ml` : `Over limiet: +${Math.abs(rest)} ml`;
+      const bar = document.getElementById("vochtBar");
+      bar.style.width = `${pct}%`;
+      bar.className =
+        "progress-fill" + (gedronken > limiet ? " over" : gedronken >= limiet * 0.85 ? " warn" : "");
 
-      const tbody = document.getElementById("vochtLogBody");
-      tbody.innerHTML = logs.slice(0, 25).map((r) => `
+      document.getElementById("vochtTableBody").innerHTML = logs.slice(0, 30).map((r) => `
         <tr>
           <td>${r.datum}</td>
           <td>${r.tijd}</td>
@@ -998,35 +1375,41 @@
     }
 
     function submitVocht() {
+      const datum = document.getElementById("vochtDatum").value.trim() || nowDateNL();
+      const tijd = document.getElementById("vochtTijd").value.trim() || nowTimeNL();
       const produkt = document.getElementById("vochtProdukt").value.trim();
       const hoeveelheid = Number(document.getElementById("vochtHoeveelheid").value);
-      callBackend("addVocht", { produkt, hoeveelheid })
+
+      callApi("addVocht", { datum, tijd, produkt, hoeveelheid })
         .then(() => {
-          showToast("Vocht opgeslagen!");
+          showToast("Vocht opgeslagen");
           refreshAll();
         })
         .catch((err) => showToast(err.message, true));
     }
 
-    /* VOEDING */
+    /* 2. VOEDING */
     function renderVoeding() {
-      const nevo = APP_STATE.nevo || [];
-      document.getElementById("nevoDatalist").innerHTML = nevo
+      const nevo = STATE.nevo || [];
+      document.getElementById("nevoProductList").innerHTML = nevo
         .map((n) => `<option value="${n.naam}"></option>`)
         .join("");
 
-      const logs = APP_STATE.voeding || [];
-      const today = getTodayNL();
-      const todayItems = logs.filter((x) => x.datum === today);
-      const sumEiwit = todayItems.reduce((s, x) => s + Number(x.eiwitten || 0), 0).toFixed(1);
-      const sumK = todayItems.reduce((s, x) => s + Number(x.kalium || 0), 0).toFixed(0);
-      const sumP = todayItems.reduce((s, x) => s + Number(x.fosfaat || 0), 0).toFixed(0);
-      const sumNa = todayItems.reduce((s, x) => s + Number(x.natrium || 0), 0).toFixed(0);
+      const logs = STATE.voeding || [];
+      const today = nowDateNL();
+      const todayRows = logs.filter((r) => r.datum === today);
 
-      document.getElementById("voedingDagTotalen").textContent =
-        `Vandaag: ${sumEiwit} g eiwit | ${sumK} mg K | ${sumP} mg P | ${sumNa} mg Na`;
+      const k = todayRows.reduce((s, r) => s + Number(r.kalium || 0), 0).toFixed(0);
+      const p = todayRows.reduce((s, r) => s + Number(r.fosfaat || 0), 0).toFixed(0);
+      const na = todayRows.reduce((s, r) => s + Number(r.natrium || 0), 0).toFixed(0);
+      const eiwit = todayRows.reduce((s, r) => s + Number(r.eiwitten || 0), 0).toFixed(1);
 
-      document.getElementById("voedingLogBody").innerHTML = logs.slice(0, 25).map((r) => `
+      document.getElementById("voedKVal").textContent = `${k} mg`;
+      document.getElementById("voedPVal").textContent = `${p} mg`;
+      document.getElementById("voedNaVal").textContent = `${na} mg`;
+      document.getElementById("voedEiwitVal").textContent = `${eiwit} g`;
+
+      document.getElementById("voedingTableBody").innerHTML = logs.slice(0, 30).map((r) => `
         <tr>
           <td>${r.datum}</td>
           <td>${r.tijdstip}</td>
@@ -1041,34 +1424,41 @@
     }
 
     function submitVoeding() {
-      const voedingsmiddel = document.getElementById("voedingItem").value.trim();
-      const hoeveelheid = Number(document.getElementById("voedingGram").value);
-      callBackend("addVoeding", { voedingsmiddel, hoeveelheid })
+      const payload = {
+        voedingsmiddel: document.getElementById("voedNaam").value.trim(),
+        hoeveelheid: Number(document.getElementById("voedGram").value),
+        datum: document.getElementById("voedDatum").value.trim() || nowDateNL(),
+        tijdstip: document.getElementById("voedTijd").value.trim() || nowTimeNL(),
+        opmerking: document.getElementById("voedOpmerking").value.trim()
+      };
+      callApi("addVoeding", payload)
         .then(() => {
-          showToast("Voeding opgeslagen!");
+          showToast("Voeding opgeslagen");
           refreshAll();
         })
         .catch((err) => showToast(err.message, true));
     }
 
-    /* TAXI */
+    /* 3. TAXI */
     function renderTaxi() {
-      const inst = APP_STATE.instellingen || {};
-      const chauffeurs = inst.taxiChauffeur || ["Luuk", "Jenny"];
-      const bestemmingen = inst.taxiNaar || [];
+      const inst = STATE.instellingen || {};
+      document.getElementById("taxiChauffeurList").innerHTML = (inst.taxiChauffeur || ["Luuk", "Jenny"])
+        .map((c) => `<option value="${c}"></option>`)
+        .join("");
+      document.getElementById("taxiNaarDatalist").innerHTML = (inst.taxiNaar || [])
+        .map((n) => `<option value="${n}"></option>`)
+        .join("");
 
-      document.getElementById("chauffeurList").innerHTML = chauffeurs.map((c) => `<option value="${c}"></option>`).join("");
-      document.getElementById("taxiNaarList").innerHTML = bestemmingen.map((n) => `<option value="${n}"></option>`).join("");
-
-      const logs = APP_STATE.taxi || [];
-      document.getElementById("taxiLogBody").innerHTML = logs.slice(0, 25).map((r) => {
-        const isPriveAuto = ["luuk", "jenny"].includes(String(r.chauffeur || "").toLowerCase()) ||
+      const logs = STATE.taxi || [];
+      document.getElementById("taxiTableBody").innerHTML = logs.slice(0, 30).map((r) => {
+        const isPrive =
+          ["luuk", "jenny"].includes(String(r.chauffeur || "").toLowerCase()) ||
           String(r.bedrijf || "").toLowerCase() === "prive";
-        const badgeClass = isPriveAuto ? "badge badge-yellow" : "badge badge-green";
+        const badgeCls = isPrive ? "badge badge-yellow" : "badge badge-green";
         return `
           <tr>
-            <td>${r.status}</td>
-            <td><span class="${badgeClass}">${r.bedrijf || "-"}</span></td>
+            <td>${r.status || "-"}</td>
+            <td><span class="${badgeCls}">${r.bedrijf || "-"}</span></td>
             <td>${r.chauffeur || "-"}</td>
             <td>${r.naar || "-"}</td>
             <td>${r.afspraak || "-"}</td>
@@ -1083,81 +1473,101 @@
     function submitTaxi() {
       const payload = {
         bedrijf: document.getElementById("taxiBedrijf").value,
-        chauffeur: document.getElementById("taxiChauffeur").value,
-        naar: document.getElementById("taxiNaar").value,
-        tussenstop: document.getElementById("taxiTussenstop").value,
-        afspraak: document.getElementById("taxiAfspraak").value,
-        start: document.getElementById("taxiStart").value,
-        stop: document.getElementById("taxiStop").value,
+        chauffeur: document.getElementById("taxiChauffeur").value.trim(),
+        naar: document.getElementById("taxiNaar").value.trim(),
+        tussenstop: document.getElementById("taxiTussenstop").value.trim(),
+        afspraak: document.getElementById("taxiAfspraak").value.trim(),
+        start: document.getElementById("taxiStart").value.trim(),
+        stop: document.getElementById("taxiStop").value.trim(),
         herhaling: document.getElementById("taxiHerhaling").value,
         status: document.getElementById("taxiStatus").value,
-        opmerking: document.getElementById("taxiOpmerking").value
+        opmerking: document.getElementById("taxiOpmerking").value.trim()
       };
-      callBackend("addTaxi", payload)
+      callApi("addTaxi", payload)
         .then(() => {
-          showToast("Rit opgeslagen!");
+          showToast("Rit opgeslagen");
           refreshAll();
         })
         .catch((err) => showToast(err.message, true));
     }
 
-    /* BLOEDDRUK */
-    function getBpBadge(boven, onder, hartslag) {
+    /* 4. BLOEDDRUK */
+    function evalBp(boven, onder, hartslag) {
       if (boven >= 160 || onder >= 100 || hartslag >= 110 || hartslag < 50) {
-        return `<span class="badge badge-red">Hoog / Afwijkend</span>`;
+        return { label: "Hoog / Afwijkend", cls: "badge badge-red", rowCls: "row-alert" };
       }
       if (boven >= 140 || onder >= 90 || hartslag >= 95) {
-        return `<span class="badge badge-orange">Verhoogd</span>`;
+        return { label: "Verhoogd", cls: "badge badge-orange", rowCls: "" };
       }
-      return `<span class="badge badge-green">Netjes</span>`;
+      return { label: "Normaal", cls: "badge badge-green", rowCls: "row-ok" };
     }
 
-    function updateBpPreview() {
+    function updateBpLiveBadge() {
       const b = Number(document.getElementById("bpBoven").value);
       const o = Number(document.getElementById("bpOnder").value);
       const h = Number(document.getElementById("bpHartslag").value);
-      const el = document.getElementById("bpPreviewBadge");
-      if (!b || !o || !h) {
-        el.innerHTML = "";
+      const el = document.getElementById("bpLiveBadge");
+      if (!b && !o && !h) {
+        el.className = "badge badge-green";
+        el.textContent = "Klaar voor meting";
         return;
       }
-      el.innerHTML = "Indicatie: " + getBpBadge(b, o, h);
+      const res = evalBp(b, o, h);
+      el.className = res.cls;
+      el.textContent = res.label;
     }
 
     function renderBloeddruk() {
-      const logs = APP_STATE.bloeddruk || [];
-      document.getElementById("bpLogBody").innerHTML = logs.slice(0, 25).map((r) => `
-        <tr>
-          <td>${r.datum}</td>
-          <td>${r.tijd}</td>
-          <td>${r.bovendruk}</td>
-          <td>${r.onderdruk}</td>
-          <td>${r.hartslag}</td>
-          <td>${getBpBadge(r.bovendruk, r.onderdruk, r.hartslag)}</td>
-        </tr>
-      `).join("");
+      const logs = STATE.bloeddruk || [];
+      document.getElementById("bpTableBody").innerHTML = logs.slice(0, 30).map((r) => {
+        const res = evalBp(r.bovendruk, r.onderdruk, r.hartslag);
+        return `
+          <tr class="${res.rowCls}">
+            <td>${r.row}</td>
+            <td>${r.datum}</td>
+            <td>${r.tijd}</td>
+            <td>${r.bovendruk}</td>
+            <td>${r.onderdruk}</td>
+            <td>${r.hartslag}</td>
+            <td><span class="${res.cls}">${res.label}</span></td>
+          </tr>
+        `;
+      }).join("");
     }
 
     function submitBloeddruk() {
-      const bovendruk = Number(document.getElementById("bpBoven").value);
-      const onderdruk = Number(document.getElementById("bpOnder").value);
-      const hartslag = Number(document.getElementById("bpHartslag").value);
-      callBackend("addBloeddruk", { bovendruk, onderdruk, hartslag })
+      const payload = {
+        datum: document.getElementById("bpDatum").value.trim() || nowDateNL(),
+        tijd: document.getElementById("bpTijd").value.trim() || nowTimeNL(),
+        bovendruk: Number(document.getElementById("bpBoven").value),
+        onderdruk: Number(document.getElementById("bpOnder").value),
+        hartslag: Number(document.getElementById("bpHartslag").value)
+      };
+      callApi("addBloeddruk", payload)
         .then(() => {
-          showToast("Bloeddruk opgeslagen!");
+          showToast("Meting opgeslagen op regel 2");
           refreshAll();
         })
         .catch((err) => showToast(err.message, true));
     }
 
-    /* MEDICATIE */
+    /* 5. MEDICATIE */
     function renderMedicatie() {
-      const items = (APP_STATE.medicatie && APP_STATE.medicatie.dagformulier) || [];
-      document.getElementById("dagformulierBody").innerHTML = items.map((item) => `
-        <tr>
+      const items = (STATE.medicatie && STATE.medicatie.dagformulier) || [];
+      const totaal = items.length;
+      const gedaan = items.filter((x) => x.ingenomen).length;
+      const open = totaal - gedaan;
+
+      document.getElementById("medTotaalVal").textContent = totaal;
+      document.getElementById("medGedaanVal").textContent = gedaan;
+      document.getElementById("medOpenVal").textContent = open;
+      document.getElementById("medVoortgangBadge").textContent = `${gedaan} / ${totaal} ingenomen`;
+
+      document.getElementById("medTableBody").innerHTML = items.map((item) => `
+        <tr class="${item.ingenomen ? "row-ok" : ""}">
           <td>
             <input type="checkbox" ${item.ingenomen ? "checked" : ""}
-              onchange="onToggleMed(${item.row}, this.checked)" />
+              onchange="toggleMed(${item.row}, this.checked)" />
           </td>
           <td>${item.blok}</td>
           <td>${item.tijd}</td>
@@ -1169,60 +1579,63 @@
       `).join("");
     }
 
-    function onToggleMed(rowIndex, checked) {
-      callBackend("toggleDagformulierItem", { rowIndex, ingenomen: checked })
+    function toggleMed(rowIndex, ingenomen) {
+      callApi("toggleDagformulierItem", { rowIndex, ingenomen })
         .then(() => {
-          showToast(checked ? "Inname gelogd" : "Vinkje verwijderd");
+          showToast(ingenomen ? "Inname vastgelegd" : "Status aangepast");
           refreshAll();
         })
         .catch((err) => showToast(err.message, true));
     }
 
-    /* DIALYSE */
-    function berekenUfAdvies() {
+    /* 6. DIALYSE */
+    function renderDialLeds(doneCount) {
+      const row = document.getElementById("dialLedRow");
+      row.innerHTML = "";
+      for (let i = 0; i < 24; i++) {
+        const dot = document.createElement("div");
+        dot.className = "led-dot" + (i < doneCount ? " done" : "");
+        row.appendChild(dot);
+      }
+    }
+
+    function calcDialUf() {
       const pre = parseFloat(document.getElementById("dialPre").value);
       const droog = parseFloat(document.getElementById("dialDroog").value);
-      const banner = document.getElementById("ufAdviesBanner");
+      const badge = document.getElementById("dialUfBadge");
       if (isNaN(pre) || isNaN(droog)) {
-        banner.className = "uf-banner badge-green";
-        banner.textContent = "UF-advies: vul Pre gewicht en Droog gewicht in (formule: Pre - Droog + 0,3)";
-        return;
+        badge.className = "badge badge-green";
+        badge.textContent = "UF advies: — L";
+        return "";
       }
       const uf = Math.max(0, +(pre - droog + 0.3).toFixed(2));
-      let cls = "uf-banner badge-green";
-      let adviesTekst = "Groen (< 4,0 L)";
-      if (uf >= 4.5) {
-        cls = "uf-banner badge-red";
-        adviesTekst = "Rood (>= 4,5 L — extra alert op vochtbelasting)";
-      } else if (uf >= 4.0) {
-        cls = "uf-banner badge-orange";
-        adviesTekst = "Oranje (>= 4,0 L — verhoogde UF)";
-      }
-      banner.className = cls;
-      banner.textContent = `UF-advies: ${uf.toFixed(2)} L — ${adviesTekst}`;
+      let cls = "badge badge-green";
+      if (uf >= 4.5) cls = "badge badge-red";
+      else if (uf >= 4.0) cls = "badge badge-orange";
+      badge.className = cls;
+      badge.textContent = `UF advies: ${uf.toFixed(2)} L`;
       return uf;
     }
 
     function renderDialyse() {
-      const inst = APP_STATE.instellingen || {};
+      const inst = STATE.instellingen || {};
       const params = inst.dialyseParams || {};
       if (params["Standaard Droog gewicht"] !== undefined && params["Standaard Droog gewicht"] !== "") {
         document.getElementById("dialDroog").value = params["Standaard Droog gewicht"];
       }
-      if (params["Standaard Herhaling"]) {
-        document.getElementById("dialHerhalen").value = params["Standaard Herhaling"];
-      }
-      document.getElementById("verplegingList").innerHTML = (inst.dialyseVerpleging || [])
+      document.getElementById("dialVerplegingList").innerHTML = (inst.dialyseVerpleging || [])
         .map((v) => `<option value="${v}"></option>`)
         .join("");
 
-      const logs = APP_STATE.dialyse || [];
-      document.getElementById("dialyseLogBody").innerHTML = logs.slice(0, 20).map((r) => `
+      const logs = STATE.dialyse || [];
+      renderDialLeds(Math.min(24, logs.length));
+
+      document.getElementById("dialTableBody").innerHTML = logs.slice(0, 20).map((r) => `
         <tr>
+          <td>${r.status || "-"}</td>
           <td>${r.afspraak || "-"}</td>
           <td>${r.verpleging || "-"}</td>
           <td>${r.preGewicht || "-"}</td>
-          <td>${r.postGewicht || "-"}</td>
           <td>${r.droogGewicht || "-"}</td>
           <td>${r.ufAdvies || "-"}</td>
           <td>${r.ufWerkelijk || "-"}</td>
@@ -1232,34 +1645,39 @@
     }
 
     function submitDialyse() {
-      const ufAdvies = berekenUfAdvies();
+      const ufAdvies = calcDialUf();
       const payload = {
+        status: document.getElementById("dialStatus").value,
+        herhalen: document.getElementById("dialHerhalen").value,
+        afspraak: document.getElementById("dialAfspraak").value.trim(),
         preGewicht: document.getElementById("dialPre").value,
         droogGewicht: document.getElementById("dialDroog").value,
         postGewicht: document.getElementById("dialPost").value,
-        ufAdvies: ufAdvies !== undefined ? ufAdvies : "",
+        ufAdvies: ufAdvies,
         ufIngesteld: document.getElementById("dialUfIngesteld").value,
         ufWerkelijk: document.getElementById("dialUfWerkelijk").value,
-        verpleging: document.getElementById("dialVerpleging").value,
-        kant: document.getElementById("dialKant").value,
-        bed: document.getElementById("dialBed").value,
-        machine: document.getElementById("dialMachine").value,
-        afspraak: document.getElementById("dialAfspraak").value,
-        herhalen: document.getElementById("dialHerhalen").value,
-        verslag: document.getElementById("dialVerslag").value
+        kant: document.getElementById("dialKant").value.trim(),
+        bed: document.getElementById("dialBed").value.trim(),
+        machine: document.getElementById("dialMachine").value.trim(),
+        verpleging: document.getElementById("dialVerpleging").value.trim(),
+        verslag: document.getElementById("dialVerslag").value.trim()
       };
-      callBackend("addDialyse", payload)
+      callApi("addDialyse", payload)
         .then(() => {
-          showToast("Dialysesessie opgeslagen!");
+          showToast("Dialysesessie opgeslagen");
           refreshAll();
         })
         .catch((err) => showToast(err.message, true));
     }
 
-    /* ARCHIEF */
+    /* 7. ARCHIEF */
+    function pickAfdeling(naam) {
+      document.getElementById("archAfdeling").value = naam;
+    }
+
     function renderArchief() {
-      const logs = APP_STATE.archief || [];
-      document.getElementById("archiefLogBody").innerHTML = logs.slice(0, 25).map((r) => `
+      const logs = STATE.archief || [];
+      document.getElementById("archTableBody").innerHTML = logs.slice(0, 30).map((r) => `
         <tr>
           <td>${r.datum}</td>
           <td>${r.afdeling}</td>
@@ -1271,22 +1689,24 @@
       `).join("");
     }
 
-    function submitArchief() {
+    function submitArchief(typeLabel) {
       const payload = {
-        afdeling: document.getElementById("archAfdeling").value,
-        documentnaam: document.getElementById("archDocNaam").value,
-        bestandstype: document.getElementById("archType").value,
-        driveLink: document.getElementById("archLink").value
+        afdeling: document.getElementById("archAfdeling").value.trim(),
+        documentnaam: document.getElementById("archDocNaam").value.trim(),
+        bestandstype: typeLabel || document.getElementById("archType").value.trim(),
+        driveLink: document.getElementById("archLink").value.trim()
       };
-      callBackend("addArchief", payload)
+      callApi("addArchief", payload)
         .then(() => {
-          showToast("Archiefitem opgeslagen!");
+          showToast("Archiefitem opgeslagen");
           refreshAll();
         })
         .catch((err) => showToast(err.message, true));
     }
 
     window.addEventListener("DOMContentLoaded", () => {
+      initDateTimeDefaults();
+      renderDialLeds(0);
       renderAll();
       refreshAll();
     });
